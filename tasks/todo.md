@@ -2,8 +2,8 @@
 
 ## 1. Package foundation
 
-- [ ] Add `pyproject.toml`, package metadata, entry point, and `.gitignore`.
-- [ ] Add frozen domain records with version `0.1.0`.
+- [x] Add `pyproject.toml`, package metadata, entry point, and `.gitignore`.
+- [x] Add frozen domain records with version `0.1.0`.
 - Acceptance: package imports and prints the exact version.
 - Verify: focused version/import test.
 - Files: `pyproject.toml`, `src/rectoready/__init__.py`, test file.
@@ -114,4 +114,3 @@
   complete.
 - Verify: sent response plus final evidence report.
 - Dependencies: task 10.
-

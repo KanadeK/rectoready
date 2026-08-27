@@ -38,7 +38,7 @@ manifest contract + domain records
 
 ### Phase 1: Foundation
 
-- [ ] Task 1: Add package/build configuration and public domain records.
+- [x] Task 1: Add package/build configuration and public version surface.
 - [ ] Task 2: Parse and validate manifests, including `init` output.
 
 ### Checkpoint: valid model
@@ -91,4 +91,3 @@ manifest contract + domain records
 Each behavior task follows RED -> GREEN -> focused verification. The full gate
 runs only after changes that affect it. Remote success is verified separately
 for main CI, tag, Release, assets, public access, and downloaded artifacts.
-

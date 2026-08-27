@@ -1,0 +1,109 @@
+# Packaging metadata follows the PyPA pyproject guide:
+# https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rectoready"
+version = "0.1.0"
+description = "Plan and reconcile bound-volume captures before OCR."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = "MIT"
+authors = [
+  { name = "KanadeK", email = "121669563+KanadeK@users.noreply.github.com" },
+]
+keywords = [
+  "book-scanning",
+  "digitization",
+  "capture-workflow",
+  "archives",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Multimedia :: Graphics :: Capture :: Scanners",
+]
+dependencies = []
+
+# Installed console scripts are standardized by PyPA:
+# https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#creating-executable-scripts
+[project.scripts]
+rectoready = "rectoready.cli:entrypoint"
+
+[project.urls]
+Homepage = "https://github.com/KanadeK/rectoready"
+Documentation = "https://github.com/KanadeK/rectoready#readme"
+Issues = "https://github.com/KanadeK/rectoready/issues"
+Source = "https://github.com/KanadeK/rectoready"
+
+[dependency-groups]
+dev = [
+  "mypy==1.17.1",
+  "pytest==9.0.3",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.7",
+]
+
+# Hatch documents src-layout package selection here:
+# https://hatch.pypa.io/latest/config/build/#packages
+[tool.hatch.build.targets.wheel]
+packages = ["src/rectoready"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/.github",
+  "/docs",
+  "/examples",
+  "/scripts",
+  "/src",
+  "/tests",
+  "/CHANGELOG.md",
+  "/CONTRIBUTING.md",
+  "/LICENSE",
+  "/README.md",
+  "/SECURITY.md",
+  "/pyproject.toml",
+  "/uv.lock",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PTH", "S", "C4", "PIE"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/**/*.py" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["rectoready"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers -p no:cacheprovider --cov=rectoready --cov-branch --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["rectoready"]
+omit = ["src/rectoready/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+
