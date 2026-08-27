@@ -177,7 +177,7 @@ See the [Chinese quick start](docs/quickstart.zh-CN.md) and the full
 The project uses `uv` for a locked development environment:
 
 ```console
-uv sync --extra dev --locked
+uv sync --locked
 uv run --no-sync python scripts/check.py
 ```
 

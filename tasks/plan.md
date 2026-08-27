@@ -59,7 +59,7 @@ manifest contract + domain records
 
 - [x] Task 6: Add public examples, README, repair/input docs, license, security,
       contributing guide, changelog, and release notes.
-- [ ] Task 7: Add the single acceptance gate, release asset builder, CI, and
+- [x] Task 7: Add the single acceptance gate, release asset builder, CI, and
       tagged-release workflow.
 - [ ] Task 8: Review/simplify the final diff, run the full gate, and commit.
 

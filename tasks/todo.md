@@ -63,9 +63,9 @@
 
 ## 7. Local release gate and automation
 
-- [ ] Add `scripts/check.py` as the only complete acceptance command.
-- [ ] Add deterministic zipapp/examples ZIP builder.
-- [ ] Add CI that invokes the same gate and tagged-release asset upload.
+- [x] Add `scripts/check.py` as the only complete acceptance command.
+- [x] Add deterministic zipapp/examples ZIP builder.
+- [x] Add CI that invokes the same gate and tagged-release asset upload.
 - Acceptance: format/lint/types/tests >=90% branch coverage, examples, build,
   clean wheel install, installed CLI, README commands, and zipapp all pass.
 - Verify: `uv run --no-sync python scripts/check.py`.

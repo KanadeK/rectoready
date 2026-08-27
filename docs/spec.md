@@ -127,7 +127,7 @@ of the product.
 ## Commands
 
 ```text
-Setup:        uv sync --extra dev --locked
+Setup:        uv sync --locked
 Focused test: uv run --no-sync pytest tests/test_planner.py -q
 Tests:        uv run --no-sync pytest
 Format:       uv run --no-sync ruff format --check .
@@ -235,4 +235,3 @@ Never:
 
 None block v0.1.0. The user's goal explicitly authorizes routine product and
 technical choices, so this spec is the implementation baseline.
-

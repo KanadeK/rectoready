@@ -9,7 +9,7 @@ v0.1 line intentionally supports only left-to-right bound volumes.
 Install [uv](https://docs.astral.sh/uv/), clone the repository, then run:
 
 ```console
-uv sync --extra dev --locked
+uv sync --locked
 uv run --no-sync python scripts/check.py
 ```
 
