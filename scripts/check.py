@@ -46,9 +46,8 @@ def console_in(environment: Path) -> Path:
     return environment / "bin" / "rectoready"
 
 
-def reconcile_command(executable: str, example: Path, log: str, output: Path) -> list[str]:
+def reconcile_arguments(example: Path, log: str, output: Path) -> list[str]:
     return [
-        executable,
         "reconcile",
         str(example / "manifest.json"),
         str(example / log),
@@ -57,6 +56,10 @@ def reconcile_command(executable: str, example: Path, log: str, output: Path) ->
         "--out",
         str(output),
     ]
+
+
+def reconcile_command(executable: str, example: Path, log: str, output: Path) -> list[str]:
+    return [executable, *reconcile_arguments(example, log, output)]
 
 
 def module_command(python: str, arguments: list[str]) -> list[str]:
@@ -69,6 +72,12 @@ def main() -> int:
         raise SystemExit("uv is required; install it from https://docs.astral.sh/uv/")
 
     build_root = CHECK_ROOT.parent.resolve()
+    try:
+        build_root.relative_to(ROOT)
+    except ValueError as error:
+        raise SystemExit(
+            f"refusing to use build directory outside repository: {build_root}"
+        ) from error
     if CHECK_ROOT.exists():
         if CHECK_ROOT.resolve().parent != build_root:
             raise SystemExit(f"refusing to clean unexpected path: {CHECK_ROOT}")
@@ -77,6 +86,7 @@ def main() -> int:
 
     current_python = sys.executable
     run([uv, "lock", "--check"])
+    run([uv, "audit", "--frozen", "--preview-features", "audit-command"])
     run([current_python, "-m", "ruff", "format", "--check", "."])
     run([current_python, "-m", "ruff", "check", "."])
     run([current_python, "-m", "mypy", "src", "tests", "scripts"])
@@ -108,46 +118,26 @@ def main() -> int:
     run(
         module_command(
             current_python,
-            reconcile_command(
-                "",
-                field_notes,
-                "complete.csv",
-                example_output / "complete",
-            )[1:],
+            reconcile_arguments(field_notes, "complete.csv", example_output / "complete"),
         )
     )
     run(
         module_command(
             current_python,
-            reconcile_command(
-                "",
-                one_leaf,
-                "complete.csv",
-                example_output / "one-leaf",
-            )[1:],
+            reconcile_arguments(one_leaf, "complete.csv", example_output / "one-leaf"),
         )
     )
     missing = run(
         module_command(
             current_python,
-            reconcile_command(
-                "",
-                field_notes,
-                "missing-shot.csv",
-                example_output / "missing",
-            )[1:],
+            reconcile_arguments(field_notes, "missing-shot.csv", example_output / "missing"),
         ),
         expected=1,
     )
     duplicate = run(
         module_command(
             current_python,
-            reconcile_command(
-                "",
-                field_notes,
-                "duplicate-shot.csv",
-                example_output / "duplicate",
-            )[1:],
+            reconcile_arguments(field_notes, "duplicate-shot.csv", example_output / "duplicate"),
         ),
         expected=1,
     )
@@ -170,6 +160,13 @@ def main() -> int:
     for name in ("rectoready.pyz", "rectoready-examples-v0.1.0.zip"):
         if (release_one / name).read_bytes() != (release_two / name).read_bytes():
             raise SystemExit(f"release asset is not byte-deterministic: {name}")
+    bundled_root = CHECK_ROOT / "bundled-examples"
+    shutil.unpack_archive(
+        release_one / "rectoready-examples-v0.1.0.zip",
+        bundled_root,
+    )
+    bundled_field_notes = bundled_root / "examples" / "field-notes"
+    bundled_one_leaf = bundled_root / "examples" / "one-leaf"
 
     installed_environment = CHECK_ROOT / "installed-environment"
     run([current_python, "-m", "venv", str(installed_environment)])
@@ -192,7 +189,7 @@ def main() -> int:
         [
             installed_console,
             "plan",
-            str(field_notes / "manifest.json"),
+            str(bundled_field_notes / "manifest.json"),
             "--out",
             str(installed_output / "plan"),
         ]
@@ -200,7 +197,7 @@ def main() -> int:
     run(
         reconcile_command(
             installed_console,
-            field_notes,
+            bundled_field_notes,
             "complete.csv",
             installed_output / "reconcile",
         )
@@ -217,7 +214,7 @@ def main() -> int:
             standalone_python,
             zipapp,
             "plan",
-            str(one_leaf / "manifest.json"),
+            str(bundled_one_leaf / "manifest.json"),
             "--out",
             str(standalone_output / "plan"),
         ]
@@ -226,12 +223,11 @@ def main() -> int:
         [
             standalone_python,
             zipapp,
-            *reconcile_command(
-                "",
-                one_leaf,
+            *reconcile_arguments(
+                bundled_one_leaf,
                 "complete.csv",
                 standalone_output / "reconcile",
-            )[1:],
+            ),
         ]
     )
 

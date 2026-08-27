@@ -87,8 +87,8 @@ no similar project exists anywhere on GitHub.
 
 Build a dependency-free Python CLI named **RectoReady**. A manifest lists the
 physical leaves as recto/verso surfaces plus optional dedicated captures (for
-example, an opened foldout). RectoReady deterministically derives the closed
-front, interior spread, special-capture, and final-verso shot sequence. A
+example, an opened foldout). RectoReady deterministically derives the first
+recto, interior spread, special-capture, and final-verso shot sequence. A
 capture log then maps actual filenames to those shot IDs. Reconciliation checks
 the log against the real directory and produces stable JSON, CSV, and a
 self-contained HTML report.
@@ -147,4 +147,3 @@ that was never captured.
   workflow platform?
 - Do real capture systems expose enough metadata to generate the two-column log
   automatically through optional adapters?
-

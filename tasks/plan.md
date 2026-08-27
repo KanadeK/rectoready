@@ -61,7 +61,7 @@ manifest contract + domain records
       contributing guide, changelog, and release notes.
 - [x] Task 7: Add the single acceptance gate, release asset builder, CI, and
       tagged-release workflow.
-- [ ] Task 8: Review/simplify the final diff, run the full gate, and commit.
+- [x] Task 8: Review/simplify the final diff, run the full gate, and commit.
 
 ### Checkpoint: local release candidate
 
