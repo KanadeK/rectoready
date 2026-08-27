@@ -65,9 +65,9 @@ manifest contract + domain records
 
 ### Checkpoint: local release candidate
 
-- [ ] Full gate passes from the canonical project directory.
-- [ ] Built wheel and zipapp both run the real example after clean install.
-- [ ] Worktree, authorship, and staged content are clean and intentional.
+- [x] Full gate passes from the canonical project directory.
+- [x] Built wheel and zipapp both run the real example after clean install.
+- [x] Worktree, authorship, and staged content are clean and intentional.
 
 ### Phase 4: Remote closure
 

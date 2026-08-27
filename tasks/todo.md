@@ -77,7 +77,7 @@
 - [x] Review the complete diff for correctness, simplicity, secret absence,
       packaging contents, and contributor metadata.
 - [x] Fix substantive findings and rerun the complete gate.
-- [ ] Copy/synchronize the exact repository to
+- [x] Copy/synchronize the exact repository to
       `D:\我的\GitHub\rectoready` and run the gate there.
 - Acceptance: final diff is intentional, worktree clean, canonical directory
   passes the gate.
