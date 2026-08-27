@@ -53,8 +53,8 @@
 
 ## 6. Documentation and public repository surface
 
-- [ ] Add README problem/audience/install/quick start/I-O/limits/troubleshooting.
-- [ ] Add input/repair docs, Chinese quick start, MIT license, contributing,
+- [x] Add README problem/audience/install/quick start/I-O/limits/troubleshooting.
+- [x] Add input/repair docs, Chinese quick start, MIT license, contributing,
       security, changelog, and release notes.
 - Acceptance: primary commands are executable and limitations are prominent.
 - Verify: gate executes installed variants of README commands.

@@ -57,7 +57,7 @@ manifest contract + domain records
 
 ### Phase 3: Shipping surface
 
-- [ ] Task 6: Add public examples, README, repair/input docs, license, security,
+- [x] Task 6: Add public examples, README, repair/input docs, license, security,
       contributing guide, changelog, and release notes.
 - [ ] Task 7: Add the single acceptance gate, release asset builder, CI, and
       tagged-release workflow.
