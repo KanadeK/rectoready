@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -77,3 +78,53 @@ def test_init_cli_reports_repair_and_exit_two(
     assert "RectoReady input error:" in captured.err
     assert "Fix:" in captured.err
     assert not output.exists()
+
+
+def test_plan_cli_writes_the_three_public_artifacts(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from rectoready.cli import main
+
+    manifest = tmp_path / "volume.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "volume_id": "field-notes",
+                "title": "Field Notes",
+                "leaves": [
+                    {
+                        "id": "leaf-1",
+                        "recto": {"id": "leaf-1-r", "label": "page 1"},
+                        "verso": {"id": "leaf-1-v", "label": "page 2"},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "plan"
+
+    assert main(["plan", str(manifest), "--out", str(output)]) == 0
+
+    assert {path.name for path in output.iterdir()} == {
+        "plan.json",
+        "shot-list.csv",
+        "report.html",
+    }
+    assert capsys.readouterr().out == "Planned 2 shots in plan.\n"
+
+
+def test_plan_cli_rejects_invalid_manifest_without_output(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from rectoready.cli import main
+
+    manifest = tmp_path / "broken.json"
+    manifest.write_text("{}", encoding="utf-8")
+    output = tmp_path / "plan"
+
+    assert main(["plan", str(manifest), "--out", str(output)]) == 2
+
+    assert not output.exists()
+    assert "RectoReady input error:" in capsys.readouterr().err

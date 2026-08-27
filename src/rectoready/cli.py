@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import NoReturn
 
 from rectoready import __version__
-from rectoready.model import InputError, initialize_manifest
+from rectoready.model import InputError, initialize_manifest, load_manifest
+from rectoready.planner import compile_shots
+from rectoready.render import write_plan_artifacts
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -24,19 +26,27 @@ def _parser() -> argparse.ArgumentParser:
     init_parser.add_argument("--volume-id", required=True)
     init_parser.add_argument("--leaves", required=True, type=int)
     init_parser.add_argument("--output", required=True, type=Path)
+
+    plan_parser = commands.add_parser("plan", help="Compile a physical capture plan.")
+    plan_parser.add_argument("manifest", type=Path)
+    plan_parser.add_argument("--out", required=True, type=Path)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    if args.command == "init":
-        try:
+    try:
+        if args.command == "init":
             initialize_manifest(args.output, volume_id=args.volume_id, leaf_count=args.leaves)
-        except InputError as error:
-            print(f"RectoReady input error: {error}", file=sys.stderr)
-            print(f"Fix: {error.repair}", file=sys.stderr)
-            return 2
-        print(f"Created {args.output.name} with {args.leaves} physical leaves.")
+            print(f"Created {args.output.name} with {args.leaves} physical leaves.")
+        else:
+            manifest = load_manifest(args.manifest)
+            write_plan_artifacts(manifest, args.out)
+            print(f"Planned {len(compile_shots(manifest))} shots in {args.out.name}.")
+    except InputError as error:
+        print(f"RectoReady input error: {error}", file=sys.stderr)
+        print(f"Fix: {error.repair}", file=sys.stderr)
+        return 2
     return 0
 
 

@@ -10,9 +10,9 @@
 
 ## 2. Manifest boundary and init
 
-- [ ] Write failing tests for valid, unknown-key, duplicate-ID, bad-reference,
+- [x] Write failing tests for valid, unknown-key, duplicate-ID, bad-reference,
       empty-leaf, overwrite, and generated-manifest behavior.
-- [ ] Implement strict manifest parsing and `init` output.
+- [x] Implement strict manifest parsing and `init` output.
 - Acceptance: valid inputs produce a model; every malformed example fails fast
   with a repair and no partial output.
 - Verify: focused model/CLI tests.
@@ -21,8 +21,8 @@
 
 ## 3. Physical shot planning
 
-- [ ] Write failing tests for one leaf, multiple leaves, and extra captures.
-- [ ] Implement deterministic shot compilation and plan artifacts.
+- [x] Write failing tests for one leaf, multiple leaves, and extra captures.
+- [x] Implement deterministic shot compilation and plan artifacts.
 - Acceptance: exact surface order and stable shot IDs match the spec; repeated
   outputs are byte-identical.
 - Verify: planner and renderer tests plus real CLI plan.

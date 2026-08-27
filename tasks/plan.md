@@ -39,15 +39,15 @@ manifest contract + domain records
 ### Phase 1: Foundation
 
 - [x] Task 1: Add package/build configuration and public version surface.
-- [ ] Task 2: Parse and validate manifests, including `init` output.
+- [x] Task 2: Parse and validate manifests, including `init` output.
 
 ### Checkpoint: valid model
 
-- [ ] Focused tests pass and a generated manifest round-trips.
+- [x] Focused tests pass and a generated manifest round-trips.
 
 ### Phase 2: Core vertical slices
 
-- [ ] Task 3: Compile and render a complete shot plan.
+- [x] Task 3: Compile and render a complete shot plan.
 - [ ] Task 4: Reconcile capture logs and real files with stable findings.
 - [ ] Task 5: Connect CLI exits and end-to-end artifacts.
 
