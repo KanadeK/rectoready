@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "volume_id": "field-notes-1912",
+  "title": "Field Notes, 1912",
+  "leaves": [
+    {
+      "id": "leaf-001",
+      "recto": {"id": "leaf-001-r", "label": "page 1"},
+      "verso": {"id": "leaf-001-v", "label": "page 2"}
+    },
+    {
+      "id": "leaf-002",
+      "recto": {"id": "leaf-002-r", "label": "page 3"},
+      "verso": {"id": "leaf-002-v", "label": "page 4"}
+    },
+    {
+      "id": "leaf-003",
+      "recto": {"id": "leaf-003-r", "label": "page 5"},
+      "verso": {"id": "leaf-003-v", "label": "page 6 with folded map"}
+    },
+    {
+      "id": "leaf-004",
+      "recto": {"id": "leaf-004-r", "label": "page 7"},
+      "verso": {"id": "leaf-004-v", "label": "page 8"}
+    },
+    {
+      "id": "leaf-005",
+      "recto": {"id": "leaf-005-r", "label": "page 9"},
+      "verso": {"id": "leaf-005-v", "label": "page 10"}
+    },
+    {
+      "id": "leaf-006",
+      "recto": {"id": "leaf-006-r", "label": "page 11"},
+      "verso": {"id": "leaf-006-v", "label": "page 12"}
+    }
+  ],
+  "extra_captures": [
+    {
+      "id": "map-open",
+      "after_surface": "leaf-003-v",
+      "label": "foldout map fully opened"
+    }
+  ]
+}

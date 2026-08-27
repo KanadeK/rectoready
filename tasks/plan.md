@@ -53,7 +53,7 @@ manifest contract + domain records
 
 ### Checkpoint: product loop
 
-- [ ] Valid, one-leaf, missing-shot, and duplicate-shot flows work from CLI.
+- [x] Valid, one-leaf, missing-shot, and duplicate-shot flows work from CLI.
 
 ### Phase 3: Shipping surface
 

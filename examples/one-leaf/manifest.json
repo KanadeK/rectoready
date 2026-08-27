@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "volume_id": "single-leaf",
+  "title": "Single Leaf Boundary",
+  "leaves": [
+    {
+      "id": "leaf-001",
+      "recto": {"id": "leaf-001-r", "label": "recto"},
+      "verso": {"id": "leaf-001-v", "label": "verso"}
+    }
+  ]
+}

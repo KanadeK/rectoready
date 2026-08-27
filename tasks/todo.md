@@ -42,9 +42,9 @@
 
 ## 5. End-to-end examples
 
-- [ ] Add a valid six-leaf example with an extra foldout capture.
-- [ ] Add one-leaf boundary and missing/duplicate failure logs.
-- [ ] Verify JSON, CSV, HTML, console repairs, and source immutability.
+- [x] Add a valid six-leaf example with an extra foldout capture.
+- [x] Add one-leaf boundary and missing/duplicate failure logs.
+- [x] Verify JSON, CSV, HTML, console repairs, and source immutability.
 - Acceptance: committed inputs exercise success, boundary, and two independent
   failure paths in under 60 seconds.
 - Verify: CLI integration tests and direct commands.
