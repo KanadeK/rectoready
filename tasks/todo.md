@@ -31,9 +31,9 @@
 
 ## 4. Capture reconciliation
 
-- [ ] Write failing tests for complete, missing, duplicate, unexpected,
+- [x] Write failing tests for complete, missing, duplicate, unexpected,
       out-of-order, missing-file, empty-file, and path-escape cases.
-- [ ] Implement two-column log parsing, real-file checks, findings, and rename
+- [x] Implement two-column log parsing, real-file checks, findings, and rename
       targets.
 - Acceptance: complete input exits 0; findings exit 1; unusable input exits 2.
 - Verify: reconciliation unit/integration tests with real temporary files.

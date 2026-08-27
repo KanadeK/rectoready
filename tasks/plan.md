@@ -48,8 +48,8 @@ manifest contract + domain records
 ### Phase 2: Core vertical slices
 
 - [x] Task 3: Compile and render a complete shot plan.
-- [ ] Task 4: Reconcile capture logs and real files with stable findings.
-- [ ] Task 5: Connect CLI exits and end-to-end artifacts.
+- [x] Task 4: Reconcile capture logs and real files with stable findings.
+- [x] Task 5: Connect CLI exits and end-to-end artifacts.
 
 ### Checkpoint: product loop
 
